@@ -1,0 +1,90 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/board.gd" id="1_board"]
+
+[node name="Board" type="PanelContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_board")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Who" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Player 1"
+text_overrun_behavior = 3
+
+[node name="Lock" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Croma locks cracked"
+text = "Lock 1"
+
+[node name="Clock" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Seconds left to crack this lock"
+theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
+text = "45"
+
+[node name="Score" type="Label" parent="Box/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="Scroll" type="ScrollContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="History" type="VBoxContainer" parent="Box/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="Picker" type="HBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Foot" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Box/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "←→ column   ↑↓ colour   Enter: try"
+autowrap_mode = 3
+
+[node name="Try" type="Button" parent="Box/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Try"
+
+[node name="Message" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+autowrap_mode = 3
+
+[node name="Seconds" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="Box/Foot/Try" to="." method="try"]
+[connection signal="timeout" from="Seconds" to="." method="_on_seconds_timeout"]

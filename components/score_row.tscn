@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/score_row.gd" id="1_srow"]
+
+[node name="ScoreRow" type="HBoxContainer"]
+script = ExtResource("1_srow")
+
+[node name="Rank" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "1"
+
+[node name="Who" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player"
+text_overrun_behavior = 3
+
+[node name="Detail" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="Score" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2

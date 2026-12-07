@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/guess_row.gd" id="1_row"]
+
+[node name="GuessRow" type="HBoxContainer"]
+alignment = 1
+script = ExtResource("1_row")
+
+[node name="Turn" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "1"
+
+[node name="Pieces" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
