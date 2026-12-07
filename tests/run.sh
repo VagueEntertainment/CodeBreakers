@@ -10,5 +10,5 @@ rsync -a --exclude .git --exclude .godot --exclude legacy-qt "$HERE/" "$WORK/"
 sed -i 's/^config\/name=.*/config\/name="codebreakers-test"/' "$WORK/project.godot"
 (cd "$WORK" && timeout 300 "$GODOT" --headless --import --path . >/dev/null 2>&1 || true)
 out=$(cd "$WORK" && timeout 300 "$GODOT" --headless --path . -s tests/game_test.gd 2>&1 || true)
-grep -E "^(PASS|FAIL|SUMMARY)|SCRIPT ERROR" <<<"$out" || true
-if grep -qE "^FAIL|SCRIPT ERROR" <<<"$out" || ! grep -q "^SUMMARY" <<<"$out"; then exit 1; fi
+grep -E "^(PASS|FAIL|SUMMARY)|SCRIPT ERROR|Failed loading resource" <<<"$out" || true
+if grep -qE "^FAIL|SCRIPT ERROR|Failed loading resource" <<<"$out" || ! grep -q "^SUMMARY" <<<"$out"; then exit 1; fi

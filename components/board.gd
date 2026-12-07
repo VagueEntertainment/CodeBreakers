@@ -137,6 +137,12 @@ func try() -> void:
 	%Message.text = ""
 	show_head()
 	show_picker()
+	_scroll_down.call_deferred()
+
+## Keeps the newest try in view.
+func _scroll_down() -> void:
+	await get_tree().process_frame
+	%Scroll.scroll_vertical = int(%Scroll.get_v_scroll_bar().max_value)
 
 func finish() -> void:
 	finished = true
