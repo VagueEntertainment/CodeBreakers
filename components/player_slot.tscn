@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/player_slot.gd" id="1_slot"]
+
+[node name="PlayerSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(280, 220)
+size_flags_horizontal = 3
+script = ExtResource("1_slot")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Player 1"
+
+[node name="Device" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Press A or Enter to join"
+autowrap_mode = 3
+
+[node name="Form" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Username" type="LineEdit" parent="Box/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Username"
+
+[node name="Password" type="LineEdit" parent="Box/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Password"
+secret = true
+
+[node name="Buttons" type="HBoxContainer" parent="Box/Form"]
+layout_mode = 2
+
+[node name="LogIn" type="Button" parent="Box/Form/Buttons"]
+layout_mode = 2
+tooltip_text = "Your scores and achievements go on your account"
+text = "Log in"
+
+[node name="SignUp" type="Button" parent="Box/Form/Buttons"]
+layout_mode = 2
+text = "Sign up"
+
+[node name="Who" type="Label" parent="Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Playing as a guest"
+autowrap_mode = 3
+
+[node name="Leave" type="Button" parent="Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Leave"
+
+[node name="Note" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+autowrap_mode = 3
+
+[connection signal="pressed" from="Box/Form/Buttons/LogIn" to="." method="_on_log_in_pressed"]
+[connection signal="pressed" from="Box/Form/Buttons/SignUp" to="." method="_on_sign_up_pressed"]
+[connection signal="pressed" from="Box/Leave" to="." method="leave"]

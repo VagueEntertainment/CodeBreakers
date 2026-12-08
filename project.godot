@@ -1,0 +1,31 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="CodeBreakers"
+config/description="Crack the croma locks: guess each lock's colour code, alone or with up to four players on one screen."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.6")
+config/icon="res://icon.png"
+
+[autoload]
+
+Service="*res://addons/thicket_sdk/network/service.gd"
+Storage="*res://addons/thicket_sdk/storage/storage.gd"
+Config="*res://addons/thicket_sdk/config.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/thicket_sdk/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,281 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/img/background.png" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/font/robotica.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://components/player_slot.tscn" id="4_slot"]
+[ext_resource type="Texture2D" path="res://assets/img/RB1.png" id="5_rb"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Title" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Margin/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 96
+text = "code breakers"
+horizontal_alignment = 1
+
+[node name="Guardian" type="TextureRect" parent="Margin/Title"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+texture = ExtResource("5_rb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Modes" type="HBoxContainer" parent="Margin/Title"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Story" type="Button" parent="Margin/Title/Modes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+tooltip_text = "Crack all 16 croma locks"
+text = "Story"
+
+[node name="TimeAttack" type="Button" parent="Margin/Title/Modes"]
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+tooltip_text = "10 locks, 45 seconds each"
+text = "Time attack"
+
+[node name="Random" type="Button" parent="Margin/Title/Modes"]
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+tooltip_text = "Locks of any size, for as long as you like"
+text = "Random"
+
+[node name="More" type="HBoxContainer" parent="Margin/Title"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HighScores" type="Button" parent="Margin/Title/More"]
+layout_mode = 2
+text = "High scores"
+
+[node name="Quit" type="Button" parent="Margin/Title/More"]
+layout_mode = 2
+text = "Quit"
+
+[node name="TitleNote" type="Label" parent="Margin/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Up to four players: each joins on their own controller or the keyboard."
+horizontal_alignment = 1
+
+[node name="Lobby" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LobbyTitle" type="Label" parent="Margin/Lobby"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 48
+text = "story"
+horizontal_alignment = 1
+
+[node name="Slots" type="GridContainer" parent="Margin/Lobby"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="Slot1" parent="Margin/Lobby/Slots" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="Margin/Lobby/Slots" instance=ExtResource("4_slot")]
+layout_mode = 2
+index = 1
+
+[node name="Slot3" parent="Margin/Lobby/Slots" instance=ExtResource("4_slot")]
+layout_mode = 2
+index = 2
+
+[node name="Slot4" parent="Margin/Lobby/Slots" instance=ExtResource("4_slot")]
+layout_mode = 2
+index = 3
+
+[node name="LobbyButtons" type="HBoxContainer" parent="Margin/Lobby"]
+layout_mode = 2
+alignment = 1
+
+[node name="LobbyBack" type="Button" parent="Margin/Lobby/LobbyButtons"]
+layout_mode = 2
+text = "Back"
+
+[node name="Start" type="Button" parent="Margin/Lobby/LobbyButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+disabled = true
+tooltip_text = "Player 1 presses A or Enter again to start"
+text = "Start"
+
+[node name="Game" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Boards" type="GridContainer" parent="Margin/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="GameBar" type="HBoxContainer" parent="Margin/Game"]
+layout_mode = 2
+
+[node name="GameNote" type="Label" parent="Margin/Game/GameBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GiveUp" type="Button" parent="Margin/Game/GameBar"]
+layout_mode = 2
+tooltip_text = "End the game now; the scores so far count"
+text = "End game"
+
+[node name="End" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="EndTitle" type="Label" parent="Margin/End"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 64
+text = "access granted"
+horizontal_alignment = 1
+
+[node name="Results" type="VBoxContainer" parent="Margin/End"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="EndNote" type="Label" parent="Margin/End"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EndButtons" type="HBoxContainer" parent="Margin/End"]
+layout_mode = 2
+alignment = 1
+
+[node name="Again" type="Button" parent="Margin/End/EndButtons"]
+layout_mode = 2
+text = "Play again"
+
+[node name="ToMenu" type="Button" parent="Margin/End/EndButtons"]
+layout_mode = 2
+text = "Menu"
+
+[node name="Scores" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ScoresBar" type="HBoxContainer" parent="Margin/Scores"]
+layout_mode = 2
+
+[node name="ScoresTitle" type="Label" parent="Margin/Scores/ScoresBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 48
+text = "high scores"
+
+[node name="ScoreMode" type="OptionButton" parent="Margin/Scores/ScoresBar"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Story"
+popup/item_0/id = 0
+popup/item_1/text = "Time attack"
+popup/item_1/id = 1
+popup/item_2/text = "Random"
+popup/item_2/id = 2
+
+[node name="ScoresBack" type="Button" parent="Margin/Scores/ScoresBar"]
+layout_mode = 2
+text = "Back"
+
+[node name="ScoreList" type="VBoxContainer" parent="Margin/Scores"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScoresNote" type="Label" parent="Margin/Scores"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="AchievementsTitle" type="Label" parent="Margin/Scores"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Your achievements"
+
+[node name="AchievementList" type="VBoxContainer" parent="Margin/Scores"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="Margin/Title/Modes/Story" to="." method="open_lobby" binds= ["story"]]
+[connection signal="pressed" from="Margin/Title/Modes/TimeAttack" to="." method="open_lobby" binds= ["time_attack"]]
+[connection signal="pressed" from="Margin/Title/Modes/Random" to="." method="open_lobby" binds= ["random"]]
+[connection signal="pressed" from="Margin/Title/More/HighScores" to="." method="open_scores"]
+[connection signal="pressed" from="Margin/Title/More/Quit" to="." method="_on_quit_pressed"]
+[connection signal="changed" from="Margin/Lobby/Slots/Slot1" to="." method="_on_slot_changed"]
+[connection signal="changed" from="Margin/Lobby/Slots/Slot2" to="." method="_on_slot_changed"]
+[connection signal="changed" from="Margin/Lobby/Slots/Slot3" to="." method="_on_slot_changed"]
+[connection signal="changed" from="Margin/Lobby/Slots/Slot4" to="." method="_on_slot_changed"]
+[connection signal="pressed" from="Margin/Lobby/LobbyButtons/LobbyBack" to="." method="show_screen" binds= ["Title"]]
+[connection signal="pressed" from="Margin/Lobby/LobbyButtons/Start" to="." method="start_game"]
+[connection signal="pressed" from="Margin/Game/GameBar/GiveUp" to="." method="end_game"]
+[connection signal="pressed" from="Margin/End/EndButtons/Again" to="." method="start_game"]
+[connection signal="pressed" from="Margin/End/EndButtons/ToMenu" to="." method="show_screen" binds= ["Title"]]
+[connection signal="item_selected" from="Margin/Scores/ScoresBar/ScoreMode" to="." method="_on_score_mode_item_selected"]
+[connection signal="pressed" from="Margin/Scores/ScoresBar/ScoresBack" to="." method="show_screen" binds= ["Title"]]

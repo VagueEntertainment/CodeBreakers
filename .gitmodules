@@ -1,0 +1,3 @@
+[submodule "addons/thicket_sdk"]
+	path = addons/thicket_sdk
+	url = git@github.com:RhemaGames/thicket_sdk.git
