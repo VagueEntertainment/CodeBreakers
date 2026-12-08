@@ -1,4 +1,11 @@
 ; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
 [application]
@@ -11,9 +18,9 @@ config/icon="res://icon.png"
 
 [autoload]
 
-Service="*res://addons/thicket_sdk/network/service.gd"
-Storage="*res://addons/thicket_sdk/storage/storage.gd"
-Config="*res://addons/thicket_sdk/config.gd"
+Service="*uid://nu0idl261rtr"
+Storage="*uid://hh3waxmt3qh7"
+Config="*uid://b4uvdk7cixpy3"
 
 [display]
 
