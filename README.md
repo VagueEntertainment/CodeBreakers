@@ -46,16 +46,18 @@ connection (`Service.add_player()`), when the server takes several players per c
 
 ### Achievements
 
-Declare these for the game (the Dashboard's developer pages, or `Service.set_achievement`) with these keys:
+Declare these once, in the Dashboard: **Developer** page > CodeBreakers' **Details** > **Achievements** > **Add
+Achievement**. The game must be registered there first (as `com.vagueentertainment.codebreakers`), and it takes the
+company's apps right. The keys must match exactly, since the game unlocks each achievement by its key.
 
-| Key | Title |
-|---|---|
-| `first_lock` | Crack your first croma lock |
-| `quick_crack` | Crack a lock in two tries or fewer |
-| `story_complete` | Open all 16 croma locks |
-| `time_attack_complete` | Beat time attack |
-| `random_ten` | Crack 10 locks in one random game |
-| `full_crew` | Crack a lock with four players at the screen |
+| Key | Title | Description | Points |
+|---|---|---|---|
+| `first_lock` | Crack your first croma lock | Open your first croma lock. | 10 |
+| `quick_crack` | Crack a lock in two tries or fewer | Open a lock in two tries or fewer. | 25 |
+| `story_complete` | Open all 16 croma locks | Open all 16 croma locks in standard mode. | 50 |
+| `time_attack_complete` | Beat time attack | Beat every lock in time attack. | 50 |
+| `random_ten` | Crack 10 locks in one random game | Open 10 locks in one random game. | 30 |
+| `full_crew` | Crack a lock with four players at the screen | Open a lock with four players at the screen. | 20 |
 
 ### Shared config
 
