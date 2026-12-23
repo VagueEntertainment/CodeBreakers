@@ -4,6 +4,6 @@ extends HBoxContainer
 
 func load_row(rank:String, who:String, detail:String, score:String) -> void:
 	%Rank.text = rank
-	%Who.text = who
-	%Detail.text = detail
-	%Score.text = score
+	%Who.text = who.to_lower()
+	%Detail.text = detail.to_lower()
+	%Score.text = score.to_lower()

@@ -6,6 +6,7 @@ extends PanelContainer
 ## login over the same connection.
 
 signal changed(slot:Node)
+signal note(text:String)  # how a login goes
 
 const Pads = preload("res://game/pads.gd")
 
@@ -14,9 +15,11 @@ var device := ""      # "kb", "pad0".., or "" when free
 var sdk = null        # Service, or this slot's ThicketPlayer, once it logs in
 var username := ""    # once logged in
 var pending := ""     # "login" or "create" while the service answers
+var _entered := ["", ""]  # the username and password being tried
+var _recovery := ""   # a new account's recovery code, until its player has seen it
 
 func _ready() -> void:
-	%Title.text = "Player %d" % (index + 1)
+	%Title.text = "player %d" % (index + 1)
 	if index == 0 and !Engine.is_editor_hint():
 		Service.auth.connect(_on_auth)
 
@@ -25,27 +28,27 @@ func is_joined() -> bool:
 
 func join(dev:String) -> void:
 	device = dev
-	%Device.text = Pads.device_name(dev)
-	%Form.show()
-	%Who.show()
+	%Device.text = Pads.device_name(dev).to_lower()
 	%Leave.show()
-	%Who.text = "Playing as a guest"
 	%Note.text = ""
-	changed.emit(self)
+	_show_player()
 
+## Leaves the place, and logs its player out.
 func leave() -> void:
-	if username != "" and sdk != null:
-		sdk.account_logout()
-	if sdk != null and index > 0:
+	device = ""
+	log_out()
+	if sdk != null:
 		Service.remove_player(sdk)
 	sdk = null
-	username = ""
-	device = ""
-	%Device.text = "Press A or Enter to join"
-	%Form.hide()
-	%Who.hide()
+	%Device.text = "press A or enter to join"
 	%Leave.hide()
 	%Note.text = ""
+	_show_player()
+
+func _show_player() -> void:
+	%Form.visible = is_joined() and !is_logged_in()
+	%Who.visible = is_joined()
+	%Who.text = "logged in as %s" % username if is_logged_in() else "playing as a guest"
 	changed.emit(self)
 
 ## The name on the board and score list.
@@ -66,31 +69,51 @@ func _sdk():
 	return sdk
 
 func _on_log_in_pressed() -> void:
-	var s = _sdk()
-	if s == null:
-		%Note.text = "This connection takes one account; play as a guest."
-		return
-	if %Username.text.strip_edges() == "" or %Password.text == "":
-		%Note.text = "Your username and password."
-		return
-	pending = "login"
-	%Note.text = "Logging in…"
-	s.account_login(%Username.text.strip_edges(), %Password.text, false)  # a shared screen: not remembered
+	log_in(%Username.text, %Password.text)
 
 func _on_sign_up_pressed() -> void:
+	sign_up(%Username.text, %Password.text)
+
+## Logs this place's player in. What happens arrives as note() and changed(). Also for the end screen's login box.
+func log_in(user:String, password:String) -> void:
 	var s = _sdk()
 	if s == null:
-		%Note.text = "This connection takes one account; play as a guest."
+		_say("This connection takes one account; play as a guest.")
 		return
-	if %Username.text.strip_edges() == "" or %Password.text.length() < 8:
-		%Note.text = "A username, and a password of 8 or more characters."
+	if user.strip_edges() == "" or password == "":
+		_say("Your username and password.")
+		return
+	pending = "login"
+	_entered = [user.strip_edges(), password]
+	_say("Logging in…")
+	s.account_login(_entered[0], password, false)  # a shared screen: not remembered
+
+func sign_up(user:String, password:String) -> void:
+	var s = _sdk()
+	if s == null:
+		_say("This connection takes one account; play as a guest.")
+		return
+	if user.strip_edges() == "" or password.length() < 8:
+		_say("A username, and a password of 8 or more characters.")
 		return
 	pending = "create"
-	%Note.text = "Making your account…"
+	_entered = [user.strip_edges(), password]
+	_say("Making your account…")
 	if index == 0:
-		Service.account_create(%Username.text.strip_edges(), %Password.text, "guest")
+		Service.account_create(_entered[0], password, "guest")
 	else:
-		s.act("account_create", [%Username.text.strip_edges(), %Password.text, "guest"])
+		s.act("account_create", [_entered[0], password, "guest"])
+
+func log_out() -> void:
+	if !is_logged_in():
+		return
+	username = ""
+	_sdk().account_logout()
+	_show_player()
+
+func _say(text:String) -> void:
+	%Note.text = text
+	note.emit(text)
 
 func _on_auth(type, data) -> void:
 	if pending == "" and type != "logout":
@@ -98,26 +121,26 @@ func _on_auth(type, data) -> void:
 	match type:
 		"login":
 			pending = ""
-			username = str(sdk_data().get("username", %Username.text.strip_edges()))
+			username = str(sdk_data().get("username", _entered[0]))
+			_entered = ["", ""]
 			%Password.text = ""
-			%Form.hide()
-			%Who.text = "Logged in as %s" % username
-			%Note.text = ""
-			changed.emit(self)
+			_say(_recovery)  # a new account's code stays up: it's shown only once
+			_recovery = ""
+			_show_player()
 		"created":
-			%Note.text = "Account made. Keep this recovery code safe: %s" % str(data.get("recovery_code", ""))
+			_recovery = "Account made. Keep this recovery code safe: %s" % str(data.get("recovery_code", ""))
+			_say(_recovery)
 			pending = "login"
-			var s = _sdk()
-			s.account_login(%Username.text.strip_edges(), %Password.text, false)
+			_sdk().account_login(_entered[0], _entered[1], false)
 		"auth_error":
 			pending = ""
-			%Note.text = str(data)
+			_entered = ["", ""]
+			_say((_recovery + "\n" if _recovery != "" else "") + str(data))
+			_recovery = ""
 		"logout":
 			if username != "":
 				username = ""
-				%Form.visible = is_joined()
-				%Who.text = "Playing as a guest"
-				changed.emit(self)
+				_show_player()
 
 func sdk_data() -> Dictionary:
 	return Service.network_data if index == 0 else (sdk.network_data if sdk != null else {})

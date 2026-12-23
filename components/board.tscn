@@ -1,90 +1,355 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://components/board.gd" id="1_board"]
+[ext_resource type="PackedScene" path="res://components/panel.tscn" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/img/lock.png" id="3_lock"]
+[ext_resource type="Texture2D" path="res://assets/img/timerround.png" id="4_timerround"]
+[ext_resource type="Material" path="res://Themes/glow.tres" id="5_glow"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border3_teal.png" id="6_border3_teal"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border2_teal.png" id="7_border2_teal"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border2_yellow.png" id="8_border2_yellow"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border2_red.png" id="9_border2_red"]
+[ext_resource type="PackedScene" path="res://components/host.tscn" id="10_host"]
+[ext_resource type="PackedScene" path="res://components/level_card.tscn" id="11_level_card"]
+[ext_resource type="AudioStream" path="res://assets/sounds/beep.wav" id="12_beep"]
+[ext_resource type="AudioStream" path="res://assets/sounds/confirm.wav" id="13_confirm"]
 
-[node name="Board" type="PanelContainer"]
+[node name="Board" type="Control"]
+layout_mode = 3
+anchors_preset = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_board")
 
-[node name="Box" type="VBoxContainer" parent="."]
-layout_mode = 2
-
-[node name="Head" type="HBoxContainer" parent="Box"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Who" type="Label" parent="Box/Head"]
+[node name="Play" type="Control" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-text = "Player 1"
-text_overrun_behavior = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.4
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="Lock" type="Label" parent="Box/Head"]
+[node name="LightsPanel" parent="Play" instance=ExtResource("2_panel")]
 unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "Croma locks cracked"
-text = "Lock 1"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.781
+anchor_top = 0.0275
+anchor_right = 0.889
+anchor_bottom = 0.4825
 
-[node name="Clock" type="Label" parent="Box/Head"]
+[node name="Lights" type="VBoxContainer" parent="Play"]
 unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.79
+anchor_top = 0.08
+anchor_right = 0.88
+anchor_bottom = 0.43
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Panel" parent="Play" instance=ExtResource("2_panel")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.754
+anchor_bottom = 1.0
+
+[node name="Padlock" type="TextureRect" parent="Play"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.05
+anchor_right = 0.727
+anchor_bottom = 0.8
+modulate = Color(1, 1, 1, 0.3)
+mouse_filter = 2
+texture = ExtResource("3_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClockFace" type="TextureRect" parent="Play"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.05
+anchor_right = 0.727
+anchor_bottom = 0.8
 visible = false
-layout_mode = 2
-tooltip_text = "Seconds left to crack this lock"
-theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
-text = "45"
+modulate = Color(1, 1, 1, 0.3)
+mouse_filter = 2
+texture = ExtResource("4_timerround")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Score" type="Label" parent="Box/Head"]
+[node name="Hand" type="ColorRect" parent="Play/ClockFace"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "0"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.0
+offset_top = -150.0
+offset_right = 7.0
+pivot_offset = Vector2(7, 150)
+mouse_filter = 2
+color = Color(0.624, 0.624, 0.624, 1)
 
-[node name="Scroll" type="ScrollContainer" parent="Box"]
+[node name="ColumnLocks" type="HBoxContainer" parent="Play"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.05
+anchor_right = 0.727
+anchor_bottom = 0.8
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Scroll" type="ScrollContainer" parent="Play"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.05
+anchor_right = 0.727
+anchor_bottom = 0.8
+mouse_filter = 1
 horizontal_scroll_mode = 0
-follow_focus = true
+vertical_scroll_mode = 3
 
-[node name="History" type="VBoxContainer" parent="Box/Scroll"]
+[node name="History" type="VBoxContainer" parent="Play/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 5
 alignment = 2
 
-[node name="Picker" type="HBoxContainer" parent="Box"]
+[node name="Picker" type="HBoxContainer" parent="Play"]
 unique_name_in_owner = true
-layout_mode = 2
-alignment = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.805
+anchor_right = 0.727
+anchor_bottom = 0.805
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="Foot" type="HBoxContainer" parent="Box"]
-layout_mode = 2
+[node name="Head" type="HBoxContainer" parent="Play"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.008
+anchor_right = 0.714
+anchor_bottom = 0.05
+mouse_filter = 2
 
-[node name="Hint" type="Label" parent="Box/Foot"]
+[node name="Who" type="Label" parent="Play/Head"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Yellow"
+theme_override_font_sizes/font_size = 16
+text = "player 1"
+text_overrun_behavior = 3
+
+[node name="Lock" type="Label" parent="Play/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+tooltip_text = "Croma locks cracked"
+theme_override_font_sizes/font_size = 16
+text = "1/16"
+
+[node name="Clock" type="Label" parent="Play/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+mouse_filter = 1
+tooltip_text = "Seconds left to crack this lock"
+theme_type_variation = &"Yellow"
+theme_override_font_sizes/font_size = 16
+text = "45"
+
+[node name="Score" type="Label" parent="Play/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="Message" type="Label" parent="Play"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.945
+anchor_right = 0.727
+anchor_bottom = 0.995
+theme_type_variation = &"Plain"
 theme_override_font_sizes/font_size = 13
-text = "←→ column   ↑↓ colour   Enter: try"
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Try" type="Button" parent="Box/Foot"]
+[node name="ExecuteSpot" type="Control" parent="Play"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.834
+anchor_top = 0.86
+anchor_right = 0.834
+anchor_bottom = 0.86
+mouse_filter = 2
+
+[node name="ExecuteGlow" type="TextureRect" parent="Play/ExecuteSpot"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -28.0
+offset_right = 69.0
+offset_bottom = 28.0
+visible = false
+material = ExtResource("5_glow")
+rotation = 1.5708
+pivot_offset = Vector2(69, 28)
+mouse_filter = 2
+texture = ExtResource("6_border3_teal")
+expand_mode = 1
+
+[node name="Try" type="Button" parent="Play/ExecuteSpot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -28.0
+offset_right = 69.0
+offset_bottom = 28.0
+rotation = 1.5708
+pivot_offset = Vector2(69, 28)
 focus_mode = 0
-text = "Try"
+theme_type_variation = &"ExecuteTeal"
+disabled = true
+text = "execute"
 
-[node name="Message" type="Label" parent="Box"]
+[node name="Info" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.01
+anchor_right = 1.0
+anchor_bottom = 0.56
+offset_left = -346.0
+offset_right = -7.0
+mouse_filter = 2
+
+[node name="InfoPanel" parent="Info" instance=ExtResource("2_panel")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+looks = Array[Texture2D]([ExtResource("7_border2_teal"), ExtResource("8_border2_yellow"), ExtResource("9_border2_red")])
+
+[node name="Lines" type="VBoxContainer" parent="Info"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.95
+anchor_bottom = 0.9
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Level" type="Label" parent="Info/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
-autowrap_mode = 3
+theme_override_font_sizes/font_size = 27
+text = "level:1"
+
+[node name="Turn" type="Label" parent="Info/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "turn:0"
+
+[node name="Points" type="Label" parent="Info/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "score:0"
+
+[node name="Hiscore" type="Label" parent="Info/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "hiscore:0"
+visible = false
+
+[node name="Time" type="Label" parent="Info/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "time:45"
+visible = false
+
+[node name="Host" parent="." instance=ExtResource("10_host")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelCard" parent="." instance=ExtResource("11_level_card")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.35
+anchor_right = 0.8
+anchor_bottom = 0.65
 
 [node name="Seconds" type="Timer" parent="."]
 unique_name_in_owner = true
 
-[connection signal="pressed" from="Box/Foot/Try" to="." method="try"]
+[node name="Intro" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="Beep" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("12_beep")
+volume_db = -8.0
+
+[node name="Confirm" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("13_confirm")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="resized" from="Play/Scroll" to="." method="_on_scroll_resized"]
+[connection signal="pressed" from="Play/ExecuteSpot/Try" to="." method="try"]
+[connection signal="done" from="LevelCard" to="." method="_on_level_card_done"]
 [connection signal="timeout" from="Seconds" to="." method="_on_seconds_timeout"]
+[connection signal="timeout" from="Intro" to="." method="_on_intro_timeout"]

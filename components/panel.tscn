@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://components/panel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border1_teal.png" id="teal"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border1_yellow.png" id="yellow"]
+[ext_resource type="Texture2D" path="res://assets/img/panels/border1_red.png" id="red"]
+[ext_resource type="Texture2D" path="res://assets/img/grid.png" id="grid"]
+[ext_resource type="Material" path="res://Themes/glow.tres" id="glow"]
+[ext_resource type="Material" path="res://Themes/shadow.tres" id="shadow"]
+
+[node name="Panel" type="Control"]
+mouse_filter = 2
+script = ExtResource("1")
+looks = Array[Texture2D]([ExtResource("teal"), ExtResource("yellow"), ExtResource("red")])
+
+[node name="Shadow" type="TextureRect" parent="."]
+material = ExtResource("shadow")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("teal")
+expand_mode = 1
+
+[node name="Glow" type="TextureRect" parent="."]
+material = ExtResource("glow")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("teal")
+expand_mode = 1
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("teal")
+expand_mode = 1
+
+[node name="Grid" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_top = 0.035
+anchor_right = 0.99
+anchor_bottom = 0.965
+mouse_filter = 2
+texture = ExtResource("grid")
+expand_mode = 1
+stretch_mode = 1

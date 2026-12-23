@@ -18,8 +18,8 @@ func _init():
 	p.type = 0  # game
 	Config.data.input = {"perfered": "gamepad", "available": ["gamepad", "keyboard", "mouse"]}
 	Config.data.shared = {
-		"palette": {"description": "The pieces' 7 colours, as #rrggbb, in order", "default": ["#f5f5f5", "#2ecc40", "#ff4136",
-			"#ff851b", "#b10dc9", "#39cccc", "#ffdc00"]},
+		"palette": {"description": "The pieces' 7 colours, as #rrggbb, in order", "default": ["#ffffff", "#008000", "#ff0000",
+			"#ffa500", "#800080", "#00ffff", "#000000"]},
 		"difficulty": {"description": "easy (one colour fewer), normal or hard (one more)", "default": "normal"},
 	}
 	Config.data.store.display_name = "CodeBreakers"
