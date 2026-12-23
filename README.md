@@ -42,13 +42,25 @@ connection (`Service.add_player()`), when the server takes several players per c
 | Couch co-op: four local players, each with their own account and controller | `main.gd`, `game/pads.gd` |
 | High scores (per mode) | `main.gd` (`submit_score`, `request_scores`) |
 | Achievements | `main.gd` (`unlock_achievement`, `request_my_achievements`) |
-| Shared config: palette and difficulty, set per location from the Manager | `main.gd` (`request_app_settings`), `tools/make_config.gd` |
+| Shared config: palette and difficulty, set per location from the Manager | `main.gd` (`request_app_settings`), the **Thicket Config** tab |
+
+### Publishing, from Godot
+
+Everything is in the editor's **Thicket SDK** screen, at the top next to 2D and Script:
+
+1. **Network**: check the server and trust it, log in, choose the company, and register the project as a new app
+   (`com.vagueentertainment.codebreakers`).
+2. **Achievements**: add the ones below, once.
+3. **Update Thicket**, in the top bar: exports the game (the *Thicket Arcade* preset), uploads it, and updates the
+   store page and settings. It shows what will change first. Press it again after each change.
+
+Rhema Games reviews each build before it's sold or reaches arcades. **Builds** shows how that's going, and its **Try it
+on your arcades** puts a build on the company's own arcades without a review.
 
 ### Achievements
 
-Declare these once, in the Dashboard: **Developer** page > CodeBreakers' **Details** > **Achievements** > **Add
-Achievement**. The game must be registered there first (as `com.vagueentertainment.codebreakers`), and it takes the
-company's apps right. The keys must match exactly, since the game unlocks each achievement by its key.
+The keys must match exactly, since the game unlocks each achievement by its key. Adding them takes the company's apps
+right.
 
 | Key | Title | Description | Points |
 |---|---|---|---|
@@ -61,10 +73,8 @@ company's apps right. The keys must match exactly, since the game unlocks each a
 
 ### Shared config
 
-`palette` (seven `#rrggbb` colours) and `difficulty` (`easy`, `normal` or `hard`). `tools/make_config.gd` writes them,
-with the game's identity, into `thicket_config.dat`:
-
-    godot --headless --path . -s tools/make_config.gd
+`palette` (seven `#rrggbb` colours) and `difficulty` (`easy`, `normal` or `hard`). Change them on the **Thicket Config**
+tab, which keeps them in `thicket_config.dat` with the game's identity and store text.
 
 The default palette is the Qt version's. Set another where some of its colours are hard to tell apart.
 

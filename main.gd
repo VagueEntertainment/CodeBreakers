@@ -24,8 +24,7 @@ const END_ROBOTS = {
 	"random": [preload("res://assets/img/robots/rb1_happy.png"), preload("res://assets/img/robots/rb1_happy.png")],
 }
 
-## Achievements, declared for the game with these keys in the Dashboard: Developer page > CodeBreakers' Details >
-## Achievements (see README).
+## Achievements, declared for the game with these keys on the Thicket SDK screen's Achievements tab (see README).
 const ACHIEVEMENTS = {
 	"first_lock": "Crack your first croma lock",
 	"quick_crack": "Crack a lock in two tries or fewer",
