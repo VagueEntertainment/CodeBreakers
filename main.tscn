@@ -1,19 +1,19 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://cleu1pwp5t7l1"]
 
-[ext_resource type="Script" path="res://main.gd" id="1_main"]
-[ext_resource type="Texture2D" path="res://assets/img/background_hall.webp" id="2_background_hall"]
+[ext_resource type="Script" uid="uid://b8dgp74ubsthg" path="res://main.gd" id="1_main"]
+[ext_resource type="Texture2D" uid="uid://dniv2h2ivb3bu" path="res://assets/img/background_hall.webp" id="2_background_hall"]
 [ext_resource type="Material" path="res://Themes/shadow.tres" id="3_shadow"]
-[ext_resource type="Texture2D" path="res://assets/img/RB1.png" id="4_RB1"]
-[ext_resource type="Texture2D" path="res://assets/img/logo1-alpha.png" id="5_logo1_alpha"]
+[ext_resource type="Texture2D" uid="uid://b86h7ud0ftvih" path="res://assets/img/RB1.png" id="4_RB1"]
+[ext_resource type="Texture2D" uid="uid://bckrdmggiiust" path="res://assets/img/logo1-alpha.png" id="5_logo1_alpha"]
 [ext_resource type="PackedScene" path="res://components/panel.tscn" id="6_panel"]
-[ext_resource type="Texture2D" path="res://assets/img/lock.png" id="7_lock"]
+[ext_resource type="Texture2D" uid="uid://cibkkik6mygjb" path="res://assets/img/lock.png" id="7_lock"]
 [ext_resource type="PackedScene" path="res://components/player_slot.tscn" id="8_player_slot"]
-[ext_resource type="Texture2D" path="res://assets/img/edit.svg" id="9_edit"]
-[ext_resource type="Texture2D" path="res://assets/img/robots/rb1_happy.png" id="10_rb1_happy"]
+[ext_resource type="Texture2D" uid="uid://uykmoffn5bqn" path="res://assets/img/edit.svg" id="9_edit"]
+[ext_resource type="Texture2D" uid="uid://yit242jobwoh" path="res://assets/img/robots/rb1_happy.png" id="10_rb1_happy"]
 [ext_resource type="PackedScene" path="res://components/login_box.tscn" id="11_login_box"]
 [ext_resource type="PackedScene" path="res://components/splash.tscn" id="12_splash"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=2077519462]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1578560993]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -34,7 +34,7 @@ texture = ExtResource("2_background_hall")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Title" type="Control" parent="."]
+[node name="Title" type="Control" parent="." unique_id=405860777]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -43,7 +43,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NameBox" type="Panel" parent="Title"]
+[node name="NameBox" type="Panel" parent="Title" unique_id=2122708555]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -57,7 +57,8 @@ offset_bottom = 240.0
 mouse_filter = 2
 theme_type_variation = &"GlowPanel"
 
-[node name="LogoShadow" type="TextureRect" parent="Title"]
+[node name="LogoShadow" type="TextureRect" parent="Title" unique_id=275277235]
+material = ExtResource("3_shadow")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -71,9 +72,8 @@ offset_bottom = 135.0
 mouse_filter = 2
 texture = ExtResource("4_RB1")
 expand_mode = 1
-material = ExtResource("3_shadow")
 
-[node name="Logo" type="TextureRect" parent="Title"]
+[node name="Logo" type="TextureRect" parent="Title" unique_id=132078205]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -88,7 +88,7 @@ mouse_filter = 2
 texture = ExtResource("4_RB1")
 expand_mode = 1
 
-[node name="In" type="Label" parent="Title"]
+[node name="In" type="Label" parent="Title" unique_id=787904374]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -103,7 +103,7 @@ theme_type_variation = &"Plain"
 theme_override_font_sizes/font_size = 34
 text = "in"
 
-[node name="Name" type="Label" parent="Title"]
+[node name="Name" type="Label" parent="Title" unique_id=841109427]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -120,7 +120,7 @@ theme_override_font_sizes/font_size = 62
 text = "code
   breakers"
 
-[node name="Options" type="VBoxContainer" parent="Title"]
+[node name="Options" type="VBoxContainer" parent="Title" unique_id=838712110]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -129,36 +129,36 @@ anchor_right = 0.85
 anchor_bottom = 0.95
 theme_override_constants/separation = 14
 
-[node name="SinglePlayer" type="Button" parent="Title/Options"]
+[node name="SinglePlayer" type="Button" parent="Title/Options" unique_id=1946855674]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(800, 72)
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"Menu"
 text = "single player"
 
-[node name="Multiplayer" type="Button" parent="Title/Options"]
-layout_mode = 2
+[node name="Multiplayer" type="Button" parent="Title/Options" unique_id=355020313]
 custom_minimum_size = Vector2(710, 72)
+layout_mode = 2
 size_flags_horizontal = 4
+tooltip_text = "Up to four players: each joins on their own controller or the keyboard"
 theme_type_variation = &"Menu"
 text = "multiplayer"
-tooltip_text = "Up to four players: each joins on their own controller or the keyboard"
 
-[node name="Gap" type="Control" parent="Title/Options"]
-layout_mode = 2
+[node name="Gap" type="Control" parent="Title/Options" unique_id=534855640]
 custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="HighScores" type="Button" parent="Title/Options"]
-layout_mode = 2
+[node name="HighScores" type="Button" parent="Title/Options" unique_id=16451582]
 custom_minimum_size = Vector2(620, 58)
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"Menu"
-text = "score board"
 theme_override_font_sizes/font_size = 29
+text = "score board"
 
-[node name="Credit" type="Label" parent="Title"]
+[node name="Credit" type="Label" parent="Title" unique_id=876786679]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
@@ -171,7 +171,7 @@ theme_type_variation = &"Plain"
 text = "Created by Vague Entertainment, in association with System76."
 vertical_alignment = 2
 
-[node name="Maker" type="TextureRect" parent="Title"]
+[node name="Maker" type="TextureRect" parent="Title" unique_id=2111268999]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -185,7 +185,7 @@ texture = ExtResource("5_logo1_alpha")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Version" type="Label" parent="Title"]
+[node name="Version" type="Label" parent="Title" unique_id=1714664657]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -201,7 +201,7 @@ theme_type_variation = &"Plain"
 text = "2.0.0"
 horizontal_alignment = 2
 
-[node name="Quit" type="Button" parent="Title"]
+[node name="Quit" type="Button" parent="Title" unique_id=1620829097]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -213,19 +213,18 @@ offset_bottom = 48.0
 theme_type_variation = &"Small"
 text = "quit"
 
-[node name="Challenges" type="Control" parent="."]
+[node name="Challenges" type="Control" parent="." unique_id=952709849]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-visible = false
 
-[node name="Backing" parent="Challenges" instance=ExtResource("6_panel")]
+[node name="Backing" parent="Challenges" unique_id=587766534 instance=ExtResource("6_panel")]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.02
 anchor_right = 0.5
@@ -233,7 +232,7 @@ anchor_bottom = 0.98
 offset_left = -300.0
 offset_right = 300.0
 
-[node name="ChallengesTitle" type="Label" parent="Challenges"]
+[node name="ChallengesTitle" type="Label" parent="Challenges" unique_id=74449873]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -248,7 +247,7 @@ theme_type_variation = &"Heading"
 text = "challenges"
 horizontal_alignment = 1
 
-[node name="List" type="VBoxContainer" parent="Challenges"]
+[node name="List" type="VBoxContainer" parent="Challenges" unique_id=1443089915]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -260,42 +259,43 @@ offset_top = 100.0
 offset_right = 270.0
 theme_override_constants/separation = 22
 
-[node name="Standard" type="Button" parent="Challenges/List"]
+[node name="Standard" type="Button" parent="Challenges/List" unique_id=2082999421]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
 tooltip_text = "Crack all 16 croma locks"
 theme_type_variation = &"Challenge"
 text = "standard"
 alignment = 0
 
-[node name="TimeAttack" type="Button" parent="Challenges/List"]
-layout_mode = 2
+[node name="TimeAttack" type="Button" parent="Challenges/List" unique_id=870807742]
 custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
 tooltip_text = "10 locks, 45 seconds each"
 theme_type_variation = &"Challenge"
 text = "time attack"
 alignment = 0
 
-[node name="Random" type="Button" parent="Challenges/List"]
-layout_mode = 2
+[node name="Random" type="Button" parent="Challenges/List" unique_id=159722493]
 custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
 tooltip_text = "Locks of any size, for as long as you like"
 theme_type_variation = &"Challenge"
 text = "random"
 alignment = 0
 
-[node name="VsBot" type="Button" parent="Challenges/List"]
-layout_mode = 2
+[node name="VsBot" type="Button" parent="Challenges/List" unique_id=282681353]
 custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
 tooltip_text = "Locked"
+focus_mode = 0
 theme_type_variation = &"Challenge"
+disabled = true
 text = "vs bot"
 alignment = 0
-disabled = true
-focus_mode = 0
 
-[node name="BotLock" type="TextureRect" parent="Challenges/List/VsBot"]
+[node name="BotLock" type="TextureRect" parent="Challenges/List/VsBot" unique_id=1762757507]
+modulate = Color(1, 1, 1, 0.4)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -304,13 +304,12 @@ anchor_right = 1.0
 anchor_bottom = 0.8
 offset_left = -54.0
 offset_right = -10.0
-modulate = Color(1, 1, 1, 0.4)
 mouse_filter = 2
 texture = ExtResource("7_lock")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ChallengesBack" type="Button" parent="Challenges"]
+[node name="ChallengesBack" type="Button" parent="Challenges" unique_id=659801072]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -324,110 +323,110 @@ offset_bottom = -6.0
 theme_type_variation = &"Link"
 text = "main menu"
 
-[node name="Lobby" type="MarginContainer" parent="."]
+[node name="Lobby" type="MarginContainer" parent="." unique_id=1702884072]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-visible = false
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 16
 
-[node name="Box" type="VBoxContainer" parent="Lobby"]
+[node name="Box" type="VBoxContainer" parent="Lobby" unique_id=1373003426]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="LobbyTitle" type="Label" parent="Lobby/Box"]
+[node name="LobbyTitle" type="Label" parent="Lobby/Box" unique_id=737642972]
 layout_mode = 2
 theme_type_variation = &"Heading"
 text = "multiplayer"
 horizontal_alignment = 1
 
-[node name="Slots" type="GridContainer" parent="Lobby/Box"]
+[node name="Slots" type="GridContainer" parent="Lobby/Box" unique_id=527227802]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-columns = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
+columns = 2
 
-[node name="Slot1" parent="Lobby/Box/Slots" instance=ExtResource("8_player_slot")]
+[node name="Slot1" parent="Lobby/Box/Slots" unique_id=751279865 instance=ExtResource("8_player_slot")]
 layout_mode = 2
 
-[node name="Slot2" parent="Lobby/Box/Slots" instance=ExtResource("8_player_slot")]
+[node name="Slot2" parent="Lobby/Box/Slots" unique_id=370130527 instance=ExtResource("8_player_slot")]
 layout_mode = 2
 index = 1
 
-[node name="Slot3" parent="Lobby/Box/Slots" instance=ExtResource("8_player_slot")]
+[node name="Slot3" parent="Lobby/Box/Slots" unique_id=391913042 instance=ExtResource("8_player_slot")]
 layout_mode = 2
 index = 2
 
-[node name="Slot4" parent="Lobby/Box/Slots" instance=ExtResource("8_player_slot")]
+[node name="Slot4" parent="Lobby/Box/Slots" unique_id=832039707 instance=ExtResource("8_player_slot")]
 layout_mode = 2
 index = 3
 
-[node name="Buttons" type="HBoxContainer" parent="Lobby/Box"]
+[node name="Buttons" type="HBoxContainer" parent="Lobby/Box" unique_id=436780237]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 16
+alignment = 1
 
-[node name="LobbyBack" type="Button" parent="Lobby/Box/Buttons"]
-layout_mode = 2
+[node name="LobbyBack" type="Button" parent="Lobby/Box/Buttons" unique_id=1948268579]
 custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
 text = "back"
 
-[node name="Start" type="Button" parent="Lobby/Box/Buttons"]
+[node name="Start" type="Button" parent="Lobby/Box/Buttons" unique_id=430572406]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(260, 52)
-disabled = true
+layout_mode = 2
 tooltip_text = "A player who has joined presses A or Enter again to start"
+disabled = true
 text = "start"
 
-[node name="Game" type="MarginContainer" parent="."]
+[node name="Game" type="MarginContainer" parent="." unique_id=1069114265]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-visible = false
 mouse_filter = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 6
 
-[node name="Box" type="VBoxContainer" parent="Game"]
+[node name="Box" type="VBoxContainer" parent="Game" unique_id=1154331180]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Boards" type="HBoxContainer" parent="Game/Box"]
+[node name="Boards" type="HBoxContainer" parent="Game/Box" unique_id=287077957]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="GameBar" type="HBoxContainer" parent="Game/Box"]
+[node name="GameBar" type="HBoxContainer" parent="Game/Box" unique_id=1469690907]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GameNote" type="Label" parent="Game/Box/GameBar"]
+[node name="GameNote" type="Label" parent="Game/Box/GameBar" unique_id=1875185817]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Dark"
 text = "standard"
 
-[node name="GiveUp" type="Button" parent="Game/Box/GameBar"]
+[node name="GiveUp" type="Button" parent="Game/Box/GameBar" unique_id=1820390515]
 layout_mode = 2
 tooltip_text = "End the game now; the scores so far count"
 focus_mode = 0
@@ -435,19 +434,18 @@ theme_type_variation = &"ExecuteTeal"
 theme_override_font_sizes/font_size = 16
 text = "end game"
 
-[node name="End" type="Control" parent="."]
+[node name="End" type="Control" parent="." unique_id=1747426277]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-visible = false
 
-[node name="Backing" parent="End" instance=ExtResource("6_panel")]
+[node name="Backing" parent="End" unique_id=469850654 instance=ExtResource("6_panel")]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.02
 anchor_right = 0.5
@@ -455,7 +453,7 @@ anchor_bottom = 0.98
 offset_left = -240.0
 offset_right = 240.0
 
-[node name="Box" type="VBoxContainer" parent="End"]
+[node name="Box" type="VBoxContainer" parent="End" unique_id=2106798151]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -466,7 +464,7 @@ offset_left = -214.0
 offset_right = 214.0
 theme_override_constants/separation = 8
 
-[node name="EndTitle" type="Label" parent="End/Box"]
+[node name="EndTitle" type="Label" parent="End/Box" unique_id=415860700]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
@@ -474,29 +472,29 @@ theme_override_font_sizes/font_size = 34
 text = "access granted"
 horizontal_alignment = 1
 
-[node name="Mine" type="HBoxContainer" parent="End/Box"]
+[node name="Mine" type="HBoxContainer" parent="End/Box" unique_id=997740164]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="EndName" type="Label" parent="End/Box/Mine"]
+[node name="EndName" type="Label" parent="End/Box/Mine" unique_id=1313363742]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 32
 text = "player 1"
 
-[node name="Edit" type="Button" parent="End/Box/Mine"]
+[node name="Edit" type="Button" parent="End/Box/Mine" unique_id=1982691127]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Log in, to keep your score on your account"
 theme_type_variation = &"Link"
 icon = ExtResource("9_edit")
 expand_icon = true
 
-[node name="EndScore" type="Label" parent="End/Box/Mine"]
+[node name="EndScore" type="Label" parent="End/Box/Mine" unique_id=284965684]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -505,55 +503,55 @@ theme_override_font_sizes/font_size = 32
 text = "0"
 horizontal_alignment = 2
 
-[node name="Save" type="Button" parent="End/Box"]
+[node name="Save" type="Button" parent="End/Box" unique_id=307295508]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme_type_variation = &"Small"
 text = "save"
 
-[node name="Results" type="VBoxContainer" parent="End/Box"]
+[node name="Results" type="VBoxContainer" parent="End/Box" unique_id=2055113983]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="EndNote" type="Label" parent="End/Box"]
+[node name="EndNote" type="Label" parent="End/Box" unique_id=1243802919]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Plain"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="EndList" type="PanelContainer" parent="End/Box"]
+[node name="EndList" type="PanelContainer" parent="End/Box" unique_id=421919824]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"ListBox"
 
-[node name="Scroll" type="ScrollContainer" parent="End/Box/EndList"]
+[node name="Scroll" type="ScrollContainer" parent="End/Box/EndList" unique_id=849186598]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="EndScores" type="VBoxContainer" parent="End/Box/EndList/Scroll"]
+[node name="EndScores" type="VBoxContainer" parent="End/Box/EndList/Scroll" unique_id=871801128]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="EndButtons" type="HBoxContainer" parent="End/Box"]
+[node name="EndButtons" type="HBoxContainer" parent="End/Box" unique_id=933913830]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 20
+alignment = 1
 
-[node name="Again" type="Button" parent="End/Box/EndButtons"]
+[node name="Again" type="Button" parent="End/Box/EndButtons" unique_id=1035254486]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Link"
 text = "play again"
 
-[node name="ToMenu" type="Button" parent="End/Box/EndButtons"]
+[node name="ToMenu" type="Button" parent="End/Box/EndButtons" unique_id=229549213]
 layout_mode = 2
 theme_type_variation = &"Link"
 text = "main menu"
 
-[node name="EndRobot" type="TextureRect" parent="End"]
+[node name="EndRobot" type="TextureRect" parent="End" unique_id=2081795900]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -568,33 +566,22 @@ texture = ExtResource("10_rb1_happy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LoginBox" parent="End" instance=ExtResource("11_login_box")]
+[node name="LoginBox" parent="End" unique_id=1225757892 instance=ExtResource("11_login_box")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -140.0
-offset_right = 210.0
-offset_bottom = 140.0
-visible = false
 
-[node name="Scores" type="Control" parent="."]
+[node name="Scores" type="Control" parent="." unique_id=146840029]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-visible = false
 
-[node name="Backing" parent="Scores" instance=ExtResource("6_panel")]
+[node name="Backing" parent="Scores" unique_id=1663315169 instance=ExtResource("6_panel")]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.02
 anchor_right = 0.5
@@ -602,7 +589,7 @@ anchor_bottom = 0.98
 offset_left = -240.0
 offset_right = 240.0
 
-[node name="Box" type="VBoxContainer" parent="Scores"]
+[node name="Box" type="VBoxContainer" parent="Scores" unique_id=253377805]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -613,18 +600,18 @@ offset_left = -214.0
 offset_right = 214.0
 theme_override_constants/separation = 8
 
-[node name="ScoresTitle" type="Label" parent="Scores/Box"]
+[node name="ScoresTitle" type="Label" parent="Scores/Box" unique_id=1865971784]
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 34
 text = "high scores"
 horizontal_alignment = 1
 
-[node name="Best" type="HBoxContainer" parent="Scores/Box"]
+[node name="Best" type="HBoxContainer" parent="Scores/Box" unique_id=2022688323]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BestName" type="Label" parent="Scores/Box/Best"]
+[node name="BestName" type="Label" parent="Scores/Box/Best" unique_id=1161796893]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -632,83 +619,78 @@ theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 32
 text_overrun_behavior = 3
 
-[node name="BestScore" type="Label" parent="Scores/Box/Best"]
+[node name="BestScore" type="Label" parent="Scores/Box/Best" unique_id=348978110]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 32
 
-[node name="ScoreMode" type="OptionButton" parent="Scores/Box"]
+[node name="ScoreMode" type="OptionButton" parent="Scores/Box" unique_id=637590579]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-custom_minimum_size = Vector2(220, 0)
 selected = 0
 item_count = 3
 popup/item_0/text = "standard"
-popup/item_1/text = "time attack"
-popup/item_2/text = "random"
 popup/item_0/id = 0
+popup/item_1/text = "time attack"
 popup/item_1/id = 1
+popup/item_2/text = "random"
 popup/item_2/id = 2
 
-[node name="List" type="PanelContainer" parent="Scores/Box"]
+[node name="List" type="PanelContainer" parent="Scores/Box" unique_id=698554555]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 theme_type_variation = &"ListBox"
 
-[node name="Scroll" type="ScrollContainer" parent="Scores/Box/List"]
+[node name="Scroll" type="ScrollContainer" parent="Scores/Box/List" unique_id=257965917]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="ScoreList" type="VBoxContainer" parent="Scores/Box/List/Scroll"]
+[node name="ScoreList" type="VBoxContainer" parent="Scores/Box/List/Scroll" unique_id=368539304]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ScoresNote" type="Label" parent="Scores/Box"]
+[node name="ScoresNote" type="Label" parent="Scores/Box" unique_id=1906190060]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Plain"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="AchievementsTitle" type="Label" parent="Scores/Box"]
+[node name="AchievementsTitle" type="Label" parent="Scores/Box" unique_id=22535494]
 layout_mode = 2
 theme_type_variation = &"Yellow"
 text = "your achievements"
 horizontal_alignment = 1
 
-[node name="Achievements" type="PanelContainer" parent="Scores/Box"]
+[node name="Achievements" type="PanelContainer" parent="Scores/Box" unique_id=1610941190]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"ListBox"
 
-[node name="Scroll" type="ScrollContainer" parent="Scores/Box/Achievements"]
+[node name="Scroll" type="ScrollContainer" parent="Scores/Box/Achievements" unique_id=1609466002]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="AchievementList" type="VBoxContainer" parent="Scores/Box/Achievements/Scroll"]
+[node name="AchievementList" type="VBoxContainer" parent="Scores/Box/Achievements/Scroll" unique_id=1241839273]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ScoresBack" type="Button" parent="Scores/Box"]
+[node name="ScoresBack" type="Button" parent="Scores/Box" unique_id=508476838]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"Link"
 text = "main menu"
 
-[node name="Splash" parent="." instance=ExtResource("12_splash")]
+[node name="Splash" parent="." unique_id=470913479 instance=ExtResource("12_splash")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="pressed" from="Title/Options/SinglePlayer" to="." method="_on_single_player_pressed"]
 [connection signal="pressed" from="Title/Options/Multiplayer" to="." method="_on_multiplayer_pressed"]
@@ -719,10 +701,10 @@ grow_vertical = 2
 [connection signal="pressed" from="Challenges/List/Random" to="." method="start_mode" binds= ["random"]]
 [connection signal="pressed" from="Challenges/ChallengesBack" to="." method="show_screen" binds= ["Title"]]
 [connection signal="changed" from="Lobby/Box/Slots/Slot1" to="." method="_on_slot_changed"]
+[connection signal="note" from="Lobby/Box/Slots/Slot1" to="." method="_on_slot_note"]
 [connection signal="changed" from="Lobby/Box/Slots/Slot2" to="." method="_on_slot_changed"]
 [connection signal="changed" from="Lobby/Box/Slots/Slot3" to="." method="_on_slot_changed"]
 [connection signal="changed" from="Lobby/Box/Slots/Slot4" to="." method="_on_slot_changed"]
-[connection signal="note" from="Lobby/Box/Slots/Slot1" to="." method="_on_slot_note"]
 [connection signal="pressed" from="Lobby/Box/Buttons/LobbyBack" to="." method="show_screen" binds= ["Title"]]
 [connection signal="pressed" from="Lobby/Box/Buttons/Start" to="." method="open_challenges"]
 [connection signal="pressed" from="Game/Box/GameBar/GiveUp" to="." method="end_game"]
@@ -731,8 +713,8 @@ grow_vertical = 2
 [connection signal="pressed" from="End/Box/EndButtons/Again" to="." method="start_game"]
 [connection signal="pressed" from="End/Box/EndButtons/ToMenu" to="." method="show_screen" binds= ["Title"]]
 [connection signal="log_in" from="End/LoginBox" to="." method="_on_login_box_log_in"]
-[connection signal="sign_up" from="End/LoginBox" to="." method="_on_login_box_sign_up"]
 [connection signal="log_out" from="End/LoginBox" to="." method="_on_login_box_log_out"]
+[connection signal="sign_up" from="End/LoginBox" to="." method="_on_login_box_sign_up"]
 [connection signal="item_selected" from="Scores/Box/ScoreMode" to="." method="_on_score_mode_item_selected"]
 [connection signal="pressed" from="Scores/Box/ScoresBack" to="." method="show_screen" binds= ["Title"]]
 [connection signal="done" from="Splash" to="." method="_on_splash_done"]
