@@ -11,6 +11,7 @@ const Rules = preload("res://game/rules.gd")
 const Pads = preload("res://game/pads.gd")
 const Board = preload("res://components/board.tscn")
 const ScoreRow = preload("res://components/score_row.tscn")
+const PlayerRobot = preload("res://components/player_robot.gd")
 const MODE_ORDER = ["story", "time_attack", "random"]  # %ScoreMode's order
 const HALL = preload("res://assets/img/background_hall.webp")
 const DOOR = preload("res://assets/img/background_door.webp")
@@ -226,6 +227,7 @@ func end_game() -> void:
 	%Save.visible = !multi
 	%Results.visible = multi
 	if multi:
+		%EndRobot.texture = PlayerRobot.picture(slot_of(ranked[0]).index, PlayerRobot.PROUD)  # the winner's
 		var kept = 0
 		var rows = []
 		for i in ranked.size():

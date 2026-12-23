@@ -1,33 +1,44 @@
 # CodeBreakers
 
 Crack the croma locks. Each lock hides a code of coloured pieces, one per column. Every try shows which pieces are in
-the right column (framed gold) and how many times each piece's colour is in the code. RB1, the locks' guardian, has
+the right column (on gold) and how many times each piece's colour is in the code. RB1, the locks' guardian, has
 opinions.
 
 This is the Godot 4.6 version, built on the [Thicket SDK](https://github.com/RhemaGames/thicket_sdk)
-(`addons/thicket_sdk`, a submodule). The older Qt version, released for Android and as an Ubuntu snap, is in
-[`legacy-qt/`](legacy-qt/) for reference.
+(`addons/thicket_sdk`, a submodule). It looks and plays like the older Qt version, released for Android and as an
+Ubuntu snap, which is in [`legacy-qt/`](legacy-qt/) for reference.
 
 ## Playing
 
-- **Story**: 16 locks, more colours and columns as you go.
+- **Standard**: 16 locks, more colours and columns as you go.
 - **Time attack**: 10 locks, 45 seconds each. Running out costs 400 points and a lock.
 - **Random**: locks of any size, for as long as you like.
 
-Up to four players share the screen, each on their own board, racing on the same locks. A player joins by pressing
-**A** (or **Start**) on their controller, or **Enter** on the keyboard; **B** or **Escape** leaves. Move between columns
-with left/right, change a piece's colour with up/down, and try the code with A or Enter. The mouse works too: click a
-piece to change it, then **Try**.
+Give every column a colour, then execute. Columns you get right stay for the next try; the others empty.
 
-Each player plays as a guest, or logs in with their own Thicket account (username and password) so their scores and
-achievements are theirs. Player 1 uses the SDK's `Service`; players 2-4 are added players on the same connection
-(`Service.add_player()`), when the server takes several players per connection.
+| | Keyboard | Controller | Mouse |
+|---|---|---|---|
+| Column | left/right | d-pad or left stick | click a piece |
+| Colour | up/down | d-pad or left stick | left click: the one before, right click: the next |
+| Execute, or skip the robot | Enter | A | **execute**, or click the board |
+
+Each column found right scores 10. Opening a lock in fewer tries than it has columns adds 100 for each try to spare, of
+twice the columns.
+
+**Single player** goes straight to a challenge. To keep your score, log in on the end screen: **save**, or the pencil
+by your name.
+
+**Multiplayer** is for up to four players on one screen, each on their own board with their own robot, racing on the
+same locks. A player joins by pressing **A** (or **Start**) on their controller, or **Enter** on the keyboard; **B** or
+**Escape** leaves. Each plays as a guest, or logs in with their own Thicket account (username and password) so their
+scores and achievements are theirs. Player 1 uses the SDK's `Service`; players 2-4 are added players on the same
+connection (`Service.add_player()`), when the server takes several players per connection.
 
 ## Thicket features
 
 | Feature | Where |
 |---|---|
-| Log in and sign up, per player | `components/player_slot.gd` |
+| Log in and sign up, per player | `components/player_slot.gd`, `components/login_box.gd` |
 | Couch co-op: four local players, each with their own account and controller | `main.gd`, `game/pads.gd` |
 | High scores (per mode) | `main.gd` (`submit_score`, `request_scores`) |
 | Achievements | `main.gd` (`unlock_achievement`, `request_my_achievements`) |
@@ -53,11 +64,18 @@ with the game's identity, into `thicket_config.dat`:
 
     godot --headless --path . -s tools/make_config.gd
 
+The default palette is the Qt version's. Set another where some of its colours are hard to tell apart.
+
+## Art
+
+`tools/make_art.py` (Python, Pillow) makes `assets/` from `legacy-qt/`. The look is in `Themes/`.
+
 ## Tests
 
     GODOT=/path/to/godot tests/run.sh
+    GODOT=/path/to/godot tests/screens.sh [OUT]    # every screen as a PNG
 
 ## Credits
 
-Created by Vague Entertainment, originally in association with System76. Font: Robotica. Sounds from freesound.org
-(gameaudio).
+Created by Vague Entertainment, originally in association with System76. Font: Robotica. Sounds from freesound.org:
+gameaudio (220166, 220181) and mickleness (269184, CC0).

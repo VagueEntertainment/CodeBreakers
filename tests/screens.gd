@@ -92,6 +92,8 @@ func _init():
 		m._on_multiplayer_pressed()
 		press(m, "kb")
 		press(m, "pad0")
+		m.slots()[1].username = "rosalind"
+		m.slots()[1]._show_player()
 		await shot("30-lobby")
 		m.start_mode("story")
 		for b in m.boards:
@@ -104,6 +106,7 @@ func _init():
 		for b in m.boards:
 			at_level(b, 8, 4)
 		await shot("32-game-4p", 1.5)
+		m.slots()[1].username = ""  # it has no server to send a score to
 		m.end_game()
 		await shot("33-results")
 	print("SUMMARY  screens " + part)

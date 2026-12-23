@@ -5,7 +5,8 @@ extends Control
 ## (handle()) or the mouse.[br][br]
 ## A lone player's board has the whole screen, as in the Qt version: a robot presents each lock, a card counts it in,
 ## and a panel keeps the score. In standard mode play waits for them, unless the player skips them. Boards that share
-## the screen have neither, so nobody waits.
+## the screen have neither, so nobody waits: each
+## has its player's own robot instead.
 
 signal lock_cracked(board:Node, level:int, guesses:int)
 signal done(board:Node)
@@ -16,6 +17,7 @@ const Piece = preload("res://components/piece.tscn")
 const GuessRow = preload("res://components/guess_row.tscn")
 const Light = preload("res://components/light.tscn")
 const ColumnLock = preload("res://components/column_lock.tscn")
+const PlayerRobot = preload("res://components/player_robot.gd")
 const EXECUTE = [&"ExecuteTeal", &"ExecuteYellow", &"ExecuteRed"]
 const PAUSE = 1.0       # before the robot speaks
 const SOLO_WIDTH = 0.4  # of the screen, for a lone player's board
@@ -58,10 +60,15 @@ func start(p:Dictionary, m:String, s:int, diff:String, pal:Array) -> void:
 	finished = false
 	complete = false
 	%Who.text = str(p.get("name", "Player")).to_lower()
-	_hint = "left click: colour before   right click: next" if str(p.get("device", "")) == "" else \
-			("←→ column   ↑↓ colour   %s: execute" % ("Enter" if p.device == "kb" else "A"))
+	if !solo and p.get("device", "") != "":
+		_hint = "←→ ↑↓   %s: execute" % ("Enter" if p.device == "kb" else "A")  # little room
+	else:
+		_hint = "left click: colour before   right click: next" if str(p.get("device", "")) == "" else \
+				("←→ column   ↑↓ colour   %s: execute" % ("Enter" if p.device == "kb" else "A"))
 	_on_resized()
-	%Head.visible = !solo
+	for part in [%Head, %Status, %Robot]:
+		part.visible = !solo
+	%Robot.load_robot(int(p.get("slot", 0)))
 	%Info.visible = solo
 	%Host.visible = solo
 	%Host.start(m)
@@ -167,7 +174,7 @@ func show_head() -> void:
 	%Lock.text = ("%d/%d" % [level, locks]) if locks > 0 else str(level)
 	%Score.text = str(score)
 	%Clock.visible = secs_left > 0
-	%Clock.text = str(secs_left)
+	%Clock.text = "%d:%02d" % [secs_left / 60, secs_left % 60]
 	%Level.text = "level:%d" % level
 	%Turn.text = "turn:%d" % (turn - 1)
 	%Points.text = "score:%d" % score
@@ -272,10 +279,13 @@ func try() -> void:
 			finish()
 			return
 		next_lock()
+		%Robot.feel(PlayerRobot.HAPPY)
 		say(("Cracked in %d! +%d" % [tries, r.bonus]) if r.bonus > 0 else "")
 		return
 	var row = GuessRow.instantiate()
 	%History.add_child(row)
+	if r.points == 0:
+		%Robot.feel(PlayerRobot.STUCK)
 	row.load_guess(picks, r, palette, tile())
 	for i in picks.size():
 		found[i] = r.found[i] == true
@@ -298,6 +308,7 @@ func _ready() -> void:
 
 func finish() -> void:
 	complete = true
+	%Robot.feel(PlayerRobot.PROUD)
 	stop()
 	for l in %Lights.get_children():
 		l.lit = true
@@ -326,4 +337,5 @@ func _on_seconds_timeout() -> void:
 	score = maxi(score - Rules.TIMEOUT_COST, 0)
 	level = maxi(level - 2, 0)
 	next_lock()
+	%Robot.feel(PlayerRobot.LATE)
 	say("Out of time! Back a lock, -%d." % Rules.TIMEOUT_COST)
