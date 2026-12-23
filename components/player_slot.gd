@@ -8,6 +8,8 @@ extends PanelContainer
 signal changed(slot:Node)
 signal note(text:String)  # how a login goes
 
+const PlayerRobot = preload("res://components/player_robot.gd")
+const UserKey = preload("res://addons/thicket_sdk/network/user_key.gd")
 const Pads = preload("res://game/pads.gd")
 
 @export var index := 0
@@ -20,6 +22,7 @@ var _recovery := ""   # a new account's recovery code, until its player has seen
 
 func _ready() -> void:
 	%Title.text = "player %d" % (index + 1)
+	_show_robot()
 	if index == 0 and !Engine.is_editor_hint():
 		Service.auth.connect(_on_auth)
 
@@ -49,7 +52,13 @@ func _show_player() -> void:
 	%Form.visible = is_joined() and !is_logged_in()
 	%Who.visible = is_joined()
 	%Who.text = "logged in as %s" % username if is_logged_in() else "playing as a guest"
+	_show_robot()
 	changed.emit(self)
+
+## Dark while the place is free; it smiles at an account.
+func _show_robot() -> void:
+	%Robot.load_robot(index, PlayerRobot.HAPPY if is_logged_in() else PlayerRobot.OPEN)
+	%Robot.modulate = Color.WHITE if is_joined() else Color(0, 0, 0, 0.5)
 
 ## The name on the board and score list.
 func player_name() -> String:
@@ -93,8 +102,8 @@ func sign_up(user:String, password:String) -> void:
 	if s == null:
 		_say("This connection takes one account; play as a guest.")
 		return
-	if user.strip_edges() == "" or password.length() < 8:
-		_say("A username, and a password of 8 or more characters.")
+	if user.strip_edges() == "" or password.length() < UserKey.MIN_PASSWORD:
+		_say("A username, and a password of %d or more characters." % UserKey.MIN_PASSWORD)
 		return
 	pending = "create"
 	_entered = [user.strip_edges(), password]

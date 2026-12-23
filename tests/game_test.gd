@@ -55,6 +55,7 @@ func _init():
 		and Rules.palette(["#000001", "#000002", "#000003", "#000004", "#000005", "#000006", "#000007"])[0] == Color.html("#000001"))
 
 	ok("locks look harder after 5 and after 10", [1, 5, 6, 10, 11, 16].map(func(l): return Rules.tier(l)) == [0, 0, 1, 1, 2, 2])
+	var PlayerRobot = load("res://components/player_robot.gd")
 	var Lines = load("res://game/lines.gd")
 	ok("the robots have a line for every standard and time attack lock, none for random", Lines.LINES.story.size() == 16
 		and Lines.LINES.time_attack.size() == 10 and Lines.line("random", 1) == [] and Lines.line("story", 5)[1] == Lines.CONFUSED_HANDS_UP)
@@ -213,6 +214,8 @@ func _init():
 	ok("a guest sees the login fields", slot.get_node("%Form").visible and slot.get_node("%Username") != null and slot.get_node("%Password").secret)
 	slot._entered = ["amy", "password1"]
 	slot._recovery = "Account made. Keep this recovery code safe: abcd"
+	slot.sign_up("amy", "ninechars")
+	ok("sign up asks for as long a password as the SDK does", slot.pending == "" and "10 or more" in slot.get_node("%Note").text)
 	slot.pending = "login"
 	slot._on_auth("login", {})
 	ok("a new account's recovery code stays up after its login", "abcd" in slot.get_node("%Note").text and !slot.get_node("%Form").visible)
@@ -241,12 +244,34 @@ func _init():
 	ok("one board each, side by side", m.get_node("%Game").visible and m.boards.size() == 2 and !m.boards[0].solo and !m.boards[0].waiting)
 	ok("every board has the same first lock", m.boards[0].current.code == m.boards[1].current.code)
 	ok("time attack's clock shows and runs", m.boards[0].get_node("%Clock").visible and !m.boards[0].get_node("%Seconds").is_stopped())
+	ok("each board has its player's own robot", m.boards[0].get_node("%Robot").visible and m.boards[0].get_node("%Robot").texture != m.boards[1].get_node("%Robot").texture)
 	m._input(pad(0, JOY_BUTTON_DPAD_UP))
 	ok("a controller drives only its own board", m.boards[1].picks[0] == 1 and m.boards[0].picks[0] == 0)
+	m.boards[1].picks = m.boards[1].current.code.duplicate()
+	m.boards[1].try()
+	ok("it smiles when a lock opens", m.boards[1].get_node("%Robot").mood == PlayerRobot.HAPPY)
+	m.boards[0].secs_left = 1
+	m.boards[0]._on_seconds_timeout()
+	ok("...and minds being late", m.boards[0].get_node("%Robot").mood == PlayerRobot.LATE)
+	m.boards[0].get_node("%Robot/Calm").timeout.emit()
+	ok("...for a moment", m.boards[0].get_node("%Robot").mood == PlayerRobot.OPEN)
 	m.end_game()
+	ok("the winner's robot is on the results", m.get_node("%EndRobot").texture == PlayerRobot.picture(1, PlayerRobot.PROUD)
+		and m.get_node("%Results").get_child(0).get_node("%Who").text == "player 2")
 	ok("the results list each player, best first", m.get_node("%End").visible and m.get_node("%Results").get_child_count() == 2 and !m.get_node("%Save").visible)
 	ok("guests are told to log in to keep scores", "Log in" in m.get_node("%EndNote").text)
 	m._on_from_peer(1, "app_settings", {"settings": {"difficulty": "hard"}})
+	m.show_screen("Title")
+	m.get_node("Title/Options/Multiplayer").pressed.emit()
+	for i in 2:
+		m._input(pad(2 + i, JOY_BUTTON_A))
+	m.size = Vector2(1280, 720)
+	m.start_mode("story")
+	await process_frame
+	await process_frame
+	ok("four boards fit, and nobody's name is cut", m.boards.size() == 4 and m.boards[3].get_global_rect().end.x <= 1280 and m.boards.all(func(x):
+		var w = x.get_node("%Who")
+		return w.get_theme_font("font").get_string_size(w.text, 0, -1, w.get_theme_font_size("font_size")).x <= w.size.x))
 	ok("the location's settings apply", m.settings.difficulty == "hard")
 	m.open_scores()
 	m._on_from_peer(1, "scores", {"mode": "story", "scores": [{"player": "amy", "score": 900, "created_on": "2026-12-07T10:00:00"}]})
