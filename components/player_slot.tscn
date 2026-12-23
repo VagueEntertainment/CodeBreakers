@@ -14,12 +14,12 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Player 1"
+text = "player 1"
 
 [node name="Device" type="Label" parent="Box"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Press A or Enter to join"
+text = "press A or enter to join"
 autowrap_mode = 3
 
 [node name="Form" type="VBoxContainer" parent="Box"]
@@ -30,12 +30,12 @@ layout_mode = 2
 [node name="Username" type="LineEdit" parent="Box/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "Username"
+placeholder_text = "username"
 
 [node name="Password" type="LineEdit" parent="Box/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "Password"
+placeholder_text = "password"
 secret = true
 
 [node name="Buttons" type="HBoxContainer" parent="Box/Form"]
@@ -44,17 +44,17 @@ layout_mode = 2
 [node name="LogIn" type="Button" parent="Box/Form/Buttons"]
 layout_mode = 2
 tooltip_text = "Your scores and achievements go on your account"
-text = "Log in"
+text = "log in"
 
 [node name="SignUp" type="Button" parent="Box/Form/Buttons"]
 layout_mode = 2
-text = "Sign up"
+text = "sign up"
 
 [node name="Who" type="Label" parent="Box"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-text = "Playing as a guest"
+text = "playing as a guest"
 autowrap_mode = 3
 
 [node name="Leave" type="Button" parent="Box"]
@@ -62,12 +62,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
-text = "Leave"
+text = "leave"
 
 [node name="Note" type="Label" parent="Box"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+theme_type_variation = &"PlainNote"
 autowrap_mode = 3
 
 [connection signal="pressed" from="Box/Form/Buttons/LogIn" to="." method="_on_log_in_pressed"]

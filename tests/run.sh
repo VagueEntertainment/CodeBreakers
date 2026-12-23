@@ -4,9 +4,10 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 : "${GODOT:?Set GODOT to a Godot 4.6 binary}"
+# The copy brings the project's import cache along, so only what changed is imported
 WORK=$(mktemp -d -t codebreakers-test.XXXXXX)
 trap 'rm -rf "$WORK"' EXIT
-rsync -a --exclude .git --exclude .godot --exclude legacy-qt "$HERE/" "$WORK/"
+rsync -a --exclude .git --exclude legacy-qt "$HERE/" "$WORK/"
 sed -i 's/^config\/name=.*/config\/name="codebreakers-test"/' "$WORK/project.godot"
 (cd "$WORK" && timeout 300 "$GODOT" --headless --import --path . >/dev/null 2>&1 || true)
 out=$(cd "$WORK" && timeout 300 "$GODOT" --headless --path . -s tests/game_test.gd 2>&1 || true)

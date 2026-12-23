@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/column_lock.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/img/columnlock.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="frame"]
+resource_local_to_scene = true
+atlas = ExtResource("2")
+region = Rect2(0, 0, 25, 1518)
+filter_clip = true
+
+[node name="ColumnLock" type="TextureRect"]
+modulate = Color(1, 1, 1, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("frame")
+expand_mode = 1
+script = ExtResource("1")

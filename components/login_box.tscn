@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/login_box.gd" id="1_login_box"]
+
+[node name="LoginBox" type="PanelContainer"]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -140.0
+offset_right = 210.0
+offset_bottom = 140.0
+visible = false
+theme_type_variation = &"GlowBox"
+script = ExtResource("1_login_box")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Yellow"
+text = "log in"
+horizontal_alignment = 1
+
+[node name="Username" type="LineEdit" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "username"
+
+[node name="Password" type="LineEdit" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "password"
+secret = true
+
+[node name="Buttons" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LogIn" type="Button" parent="Box/Buttons"]
+layout_mode = 2
+tooltip_text = "Your scores and achievements go on your account"
+theme_type_variation = &"Small"
+text = "log in"
+
+[node name="SignUp" type="Button" parent="Box/Buttons"]
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "sign up"
+
+[node name="LogOut" type="Button" parent="Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_type_variation = &"Small"
+text = "log out"
+
+[node name="Close" type="Button" parent="Box/Buttons"]
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "close"
+
+[node name="Note" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlainNote"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="text_submitted" from="Box/Password" to="." method="_on_password_text_submitted"]
+[connection signal="pressed" from="Box/Buttons/LogIn" to="." method="_on_log_in_pressed"]
+[connection signal="pressed" from="Box/Buttons/SignUp" to="." method="_on_sign_up_pressed"]
+[connection signal="pressed" from="Box/Buttons/LogOut" to="." method="_on_log_out_pressed"]
+[connection signal="pressed" from="Box/Buttons/Close" to="." method="_on_close_pressed"]
